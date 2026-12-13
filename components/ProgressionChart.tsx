@@ -8,8 +8,10 @@ import { TrendingUp, Activity, Dumbbell, Trophy, Table, Trash2 } from "lucide-re
 import LedgerRow from '@/components/LedgerRow'
 import { deleteMultipleLiftLogs } from "@/app/actions/lifts"
 
+// THIS IS PERFORMANCE & ANALYTICS PAGE
+
 interface HistoryItem {
-  id: string        
+  id: string          
   exercise: string
   weight: number
   reps: number
@@ -252,7 +254,7 @@ export default function ProgressionChart({ historyLogs, unit }: ProgressionChart
                       stroke="#f4f4f5" 
                       strokeWidth={2}
                       connectNulls 
-                      dot={{ fill: "#18181b", stroke: "#f4f4f5", strokeWidth: 2, r: 3.5 }}
+                      dot={{ fill: "#f4f4f5", stroke: "#f4f4f5", strokeWidth: 2, r: 3.5 }}
                       activeDot={{ fill: "#f4f4f5", stroke: "#18181b", strokeWidth: 2, r: 5 }}
                     />
                   )}
@@ -266,7 +268,7 @@ export default function ProgressionChart({ historyLogs, unit }: ProgressionChart
                       stroke="#f59e0b" 
                       strokeWidth={2}
                       connectNulls
-                      dot={{ fill: "#18181b", stroke: "#f59e0b", strokeWidth: 2, r: 3.5 }}
+                      dot={{ fill: "#f59e0b", stroke: "#f59e0b", strokeWidth: 2, r: 3.5 }}
                       activeDot={{ fill: "#f59e0b", stroke: "#18181b", strokeWidth: 2, r: 5 }}
                     />
                   )}
@@ -280,7 +282,7 @@ export default function ProgressionChart({ historyLogs, unit }: ProgressionChart
                       stroke="#71717a" 
                       strokeWidth={2}
                       connectNulls
-                      dot={{ fill: "#18181b", stroke: "#71717a", strokeWidth: 2, r: 3.5 }}
+                      dot={{ fill: "#71717a", stroke: "#71717a", strokeWidth: 2, r: 3.5 }}
                       activeDot={{ fill: "#71717a", stroke: "#18181b", strokeWidth: 2, r: 5 }}
                     />
                   )}
