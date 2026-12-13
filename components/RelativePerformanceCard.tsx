@@ -1,7 +1,10 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { calculateDots, getWeightDivision } from '@/utils/powerliftingMath'
+
+
+// RELATIVE STANDING ENGINE
 
 interface RelativePerformanceCardProps {
   sbdTotal: number;
@@ -36,6 +39,16 @@ export default function RelativePerformanceCard({
 
   const tier = getScoreTier(dotsScore, gender);
 
+  const [openTooltip, setOpenTooltip] = useState<'weight' | 'score' | null>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('[data-tooltip]')) setOpenTooltip(null);
+    };
+    document.addEventListener('pointerdown', handleOutside);
+    return () => document.removeEventListener('pointerdown', handleOutside);
+  }, []);
+
   return (
     <div className="bg-white dark:bg-zinc-900/60 border border-zinc-200/90 dark:border-white/10 rounded-2xl p-6 shadow-sm text-zinc-900 dark:text-zinc-50 transition-colors">
       <div className="flex justify-between items-center border-b border-zinc-100 dark:border-zinc-800/80 pb-4 mb-4">
@@ -46,15 +59,28 @@ export default function RelativePerformanceCard({
               
               {/* 1. WEIGHT CLASS INFO TOOLTIP */}
               <div className="group relative inline-block cursor-help">
-                <svg 
-                  className="w-3.5 h-3.5 text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" 
-                  fill="none" 
-                  viewBox="0 0 24 24" 
-                  stroke="currentColor" 
-                  strokeWidth={2.5}
+
+                <button
+                type="button"
+                aria-label="Show weight classes"
+                aria-expanded={openTooltip === 'weight'}
+                onClick={() => setOpenTooltip(openTooltip === 'weight' ? null : 'weight')}
+                className="p-2 -m-2 cursor-help"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+                  <svg 
+                    className="w-3.5 h-3.5 text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" 
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor" 
+                    strokeWidth={2.5}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+
+
+                </button>
+
+                
                 
                 <div className="absolute left-0 top-6 hidden group-hover:block z-50 w-56 p-3 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl rounded-xl shadow-2xl animate-in fade-in zoom-in-95 duration-150">
                   <p className="text-[10px] uppercase font-black text-amber-600 dark:text-amber-400 tracking-wider mb-2">
@@ -119,15 +145,26 @@ export default function RelativePerformanceCard({
           
           {/* 2. SCORE TIER INFO TOOLTIP CONTAINER */}
           <div className="group relative inline-block cursor-help">
-            <svg 
-              className="w-3.5 h-3.5 text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" 
-              fill="none" 
-              viewBox="0 0 24 24" 
-              stroke="currentColor" 
-              strokeWidth={2.5}
+
+            <button
+            type="button"
+            aria-label="Show weight classes"
+            aria-expanded={openTooltip === 'weight'}
+            onClick={() => setOpenTooltip(openTooltip === 'weight' ? null : 'weight')}
+            className="p-2 -m-2 cursor-help"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+              <svg 
+                className="w-3.5 h-3.5 text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" 
+                fill="none" 
+                viewBox="0 0 24 24" 
+                stroke="currentColor" 
+                strokeWidth={2.5}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </button>
+
+            
             
             {/* TOOLTIP DROP PANEL */}
             <div className="absolute left-0 bottom-6 hidden group-hover:block z-50 w-80 p-3.5 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl">
