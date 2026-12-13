@@ -51,14 +51,14 @@ export default function RelativePerformanceCard({
 
   return (
     <div className="bg-white dark:bg-zinc-900/60 border border-zinc-200/90 dark:border-white/10 rounded-2xl p-6 shadow-sm text-zinc-900 dark:text-zinc-50 transition-colors">
-      <div className="flex justify-between items-center border-b border-zinc-100 dark:border-zinc-800/80 pb-4 mb-4">
+      <div className="relative flex justify-between items-center border-b border-zinc-100 dark:border-zinc-800/80 pb-4 mb-4">
         <div className="flex items-center gap-2">
           <div>
             <div className="flex items-center gap-1.5">
               <h3 className="text-sm font-bold tracking-tight">Relative Standing Engine</h3>
               
               {/* 1. WEIGHT CLASS INFO TOOLTIP */}
-              <div className="group relative inline-block cursor-help">
+              <div data-tooltip className="group inline-block sm:relative">
 
                 <button
                 type="button"
@@ -82,7 +82,7 @@ export default function RelativePerformanceCard({
 
                 
                 
-                <div className="absolute left-0 top-6 hidden group-hover:block z-50 w-56 p-3 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl rounded-xl shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+                <div className={`absolute left-0 top-full sm:top-6 ${openTooltip === 'weight' ? 'block' : 'hidden'} group-hover:block z-50 w-56 p-3 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl rounded-xl shadow-2xl animate-in fade-in zoom-in-95 duration-150`}>
                   <p className="text-[10px] uppercase font-black text-amber-600 dark:text-amber-400 tracking-wider mb-2">
                     Official IPF Weight Classes
                   </p>
@@ -139,18 +139,18 @@ export default function RelativePerformanceCard({
       </div>
 
       {/* RATING CLASSIFICATION BAR WITH NEW SCORE TIER TOOLTIP */}
-      <div className="mt-4 p-3 bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 rounded-xl flex items-center justify-between">
+      <div className="relative mt-4 p-3 bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 rounded-xl flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">Coached Rating Classification:</span>
           
           {/* 2. SCORE TIER INFO TOOLTIP CONTAINER */}
-          <div className="group relative inline-block cursor-help">
+          <div data-tooltip className="group inline-block sm:relative">
 
             <button
             type="button"
-            aria-label="Show weight classes"
-            aria-expanded={openTooltip === 'weight'}
-            onClick={() => setOpenTooltip(openTooltip === 'weight' ? null : 'weight')}
+            aria-label="Show score tiers"
+            aria-expanded={openTooltip === 'score'}
+            onClick={() => setOpenTooltip(openTooltip === 'score' ? null : 'score')}
             className="p-2 -m-2 cursor-help"
             >
               <svg 
@@ -167,7 +167,7 @@ export default function RelativePerformanceCard({
             
             
             {/* TOOLTIP DROP PANEL */}
-            <div className="absolute left-0 bottom-6 hidden group-hover:block z-50 w-80 p-3.5 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl">
+            <div className={`absolute left-0 right-0 bottom-full sm:right-auto sm:bottom-6 sm:w-80 ${openTooltip === 'score' ? 'block' : 'hidden'} group-hover:block z-50 p-3.5 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl`}>
               <p className="text-[10px] uppercase font-black text-amber-600 dark:text-amber-400 tracking-wider mb-2.5">
                 DOTS Classification Matrix
               </p>
